@@ -1,0 +1,5 @@
+# ns-demo.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo-yaml

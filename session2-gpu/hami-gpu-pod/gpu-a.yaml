@@ -1,0 +1,19 @@
+# gpu-a.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gpu-a
+  namespace: demo
+  labels:
+    app: gpu-a
+spec:
+  runtimeClassName: nvidia-legacy
+  containers:
+  - name: cuda
+    image: nvidia/cuda:12.2.0-base-ubuntu22.04
+    command: ["sleep","3600"]            # ให้ pod ค้างไว้เพื่อ exec เข้า
+    resources:
+      limits:
+        nvidia.com/gpu: "1"             # 1 slot (จาก 10 slots)
+        nvidia.com/gpumem: "2048"       # limit VRAM (MiB) — ตัวอย่าง 2 GB, ปรับตาม VRAM ของ GPU
+        nvidia.com/gpucores: "50"       # limit compute = 50%

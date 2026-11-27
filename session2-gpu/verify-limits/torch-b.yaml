@@ -1,0 +1,16 @@
+# torch-b.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: torch-b
+  namespace: demo
+spec:
+  runtimeClassName: nvidia-legacy
+  containers:
+  - name: torch
+    image: pytorch/pytorch:2.4.0-cuda12.1-cudnn9-runtime
+    command: ["sleep", "infinity"]
+    resources:
+      limits:
+        nvidia.com/gpu: "1"
+        nvidia.com/gpumem: "4096"
